@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>xnnnny 的首頁</title>
+<style>
+  /* Reset & base */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background: linear-gradient(135deg, #f7e8f8, #f0d9ff);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    padding: 40px 30px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+  h1 {
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 2.5rem;
+    color: #9b59b6;
+  }
+  p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #666;
+  }
+
+  /* 按鈕列表 */
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  a.button {
+    display: block;
+    padding: 15px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: white;
+    background: #9b59b6;
+    box-shadow: 0 5px 15px rgba(155,89,182,0.4);
+    transition: background 0.3s ease, transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  a.button:hover {
+    background: #8e44ad;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(142,68,173,0.6);
+  }
+
+  /* 動態背景漸層移動 */
+  a.button::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0.3) 100%
+    );
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+    pointer-events: none;
+  }
+  a.button:hover::before {
+    left: 100%;
+  }
+
+  /* RWD 手機優化 */
+  @media (min-width: 600px) {
+    .links {
+      flex-direction: row;
+      justify-content: center;
+    }
+    a.button {
+      flex: 1;
+      margin: 0 10px;
+      max-width: 150px;
+    }
+  }
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>xnnnny</h1>
+    <p>我喜歡美妝以及時尚衣著</p>
+    <div class="links">
+      <a class="button" href="https://github.com/xnnnny" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="button" href="mailto:your-email@example.com">Email</a>
+      <a class="button" href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="button" href="https://instagram.com/your_ig" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </div>
+</body>
+</html>
